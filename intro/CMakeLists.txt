@@ -1,0 +1,7 @@
+cmake_minimum_required( VERSION 3.5 )
+project(HelloSLAM)
+add_executable(helloSLAM helloslam.cpp)
+add_library(hello libhello.cpp)
+add_library(hello_shared SHARED libhello.cpp)
+add_executable(useHello useHello.cpp)
+target_link_libraries(useHello hello_shared)
