@@ -1,0 +1,19 @@
+Given gt trajectory (t_i, gt_pose_i) and estimated trajectory (t_i, est_pose_i) 
+ - side note (t_i, pose_i) -> (time_i, pos_x, pos_y, pos_z, <quat> ) represented as 8 numbers per row typically (TUM format)
+
+Absolute Trajectory Error (ATE):
+This is same as RMSE for poses, defn ATE as:
+$$
+ATE_all = sqrt((1\N) * sum(log(T_gt,i.inverse() @ T_est,i)).vee().norm())
+$$
+ - So for each pose need it as homog. transformation matrix / SE(3) elt 
+ - After applying matmul & log (in scalars log maps mult -> additive group, how about matrices?) map to vector via vee operator 
+   (isn't this only for skew-symmetric matrices?), and then compute the norm of that
+ - Seems really compute heavy b/c need to convert poses to T matrix for all poses and then invert all the gt transformations
+
+
+Avg Translation Error:
+Considers only translational error over N steps (rotational error at step i -> translational error at step i+1)
+$$
+ATE_trans = sqrt((1/N) * sum(trans(T^{-1}_gt, T_est).norm()))
+$$
